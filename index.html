@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine 💘</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: Arial, sans-serif;
+      background: #ffe6eb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+    }
+
+    img {
+      width: 280px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      color: #d6336c;
+      font-size: 34px;
+    }
+
+    p {
+      font-size: 18px;
+    }
+
+    input {
+      padding: 10px;
+      font-size: 18px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      padding: 14px 28px;
+      font-size: 20px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin: 15px;
+    }
+
+    .yes {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    .no {
+      background: #adb5bd;
+      color: white;
+      position: absolute;
+    }
+
+    #warning {
+      font-size: 60px;
+      color: red;
+      font-weight: bold;
+      display: none;
+      animation: shake 0.4s infinite;
+    }
+
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-6px); }
+      100% { transform: translateX(0); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- STEP 1 -->
+  <div class="container" id="step1">
+    <img src="hello.PNG">
+    <h1>Hi, are you okay? 😊</h1>
+    <p>Can I ask you a question?</p>
+    <input id="answer" placeholder="type yes">
+    <br>
+    <button class="yes" id="continue">Continue</button>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="container" id="step2" style="display:none;">
+    <h1>Do you wanna be my Valentine? 💖</h1>
+    <button class="yes" id="yesBtn">Yes 💘</button>
+    <button class="no" id="noBtn">No 😢</button>
+    <div id="warning">STAAWWP ITTT 😭💔</div>
+  </div>
+
+  <script>
+    const step1 = document.getElementById("step1");
+    const step2 = document.getElementById("step2");
+    const answer = document.getElementById("answer");
+    const continueBtn = document.getElementById("continue");
+
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const warning = document.getElementById("warning");
+
+    let tries = 0;
+
+    continueBtn.onclick = () => {
+      if (answer.value.toLowerCase() === "yes") {
+        step1.style.display = "none";
+        step2.style.display = "block";
+        moveNo();
+      } else {
+        alert("You must type YES 😏");
+      }
+    };
+
+    function moveNo() {
+      const x = Math.random() * (window.innerWidth - 120);
+      const y = Math.random() * (window.innerHeight - 120);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    // NO ALWAYS ESCAPES
+    noBtn.addEventListener("mouseenter", () => {
+      tries++;
+      moveNo();
+      if (tries === 3) {
+        warning.style.display = "block";
+      }
+    });
+
+    // extra protection
+    noBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      moveNo();
+    });
+
+    yesBtn.onclick = () => {
+      document.body.innerHTML = `
+        <div class="container">
+          <h1>Congratulations 💕🎉</h1>
+          <p>You are officially my Valentine 💘</p>
+          <img src="kkk.PNG">
+        </div>
+      `;
+    };
+  </script>
+
+</body>
+</html>
